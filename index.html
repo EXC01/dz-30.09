@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аккордеон - Lorem Ipsum</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f5f5f5;
+    }
+    .accordion {
+      border: 2px solid #d4a574;
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+    .accordion-item {
+      border-bottom: 1px solid white;
+    }
+    .accordion-item:last-child {
+      border-bottom: none;
+    }
+    .accordion-header {
+      background: #2196F3;
+      color: white;
+      padding: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .accordion-header:hover {
+      background: #1976D2;
+    }
+    .accordion-content {
+      background: #E3F2FD;
+      padding: 1rem;
+      display: none;
+      color: #333;
+      line-height: 1.6;
+    }
+    .accordion-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">Что такое Lorem Ipsum?</button>
+      <div class="accordion-content">
+        Lorem Ipsum - это текст-"рыба", часто используемый в печати и вэб-дизайне. Lorem Ipsum является стандартной "рыбой" для текстов на латинице с начала XVI века. В то время некий безымянный печатник создал большую коллекцию размеров и форм шрифтов, используя Lorem Ipsum для распечатки образцов.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">Почему мы его используем?</button>
+      <div class="accordion-content">
+        Давно выяснено, что при оценке дизайна и композиции читаемый текст мешает сосредоточиться. Lorem Ipsum используют потому, что тот обеспечивает более или менее стандартное заполнение шаблона, а также реальное распределение букв и пробелов в абзацах, которое не получается при простой дубликации "Здесь ваш текст.. Здесь ваш текст.. Здесь ваш текст.." Многие программы электронной вёрстки и редакторы HTML используют Lorem Ipsum в качестве текста по умолчанию, так что поиск по ключевым словам "lorem ipsum" сразу показывает, как много веб-страниц всё ещё дожидаются своего настоящего содержимого. За прошедшие годы текст Lorem Ipsum получил много версий. Некоторые версии появились по ошибке, некоторые - намеренно (например, юмористические варианты).
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">Откуда он появился?</button>
+      <div class="accordion-content">
+        Многие думают, что Lorem Ipsum - взятый с потолка псевдо-латинский набор слов, но это не совсем так. Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur", и занялся его поисками в классической латинской литературе.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">Где его взять?</button>
+      <div class="accordion-content">
+        Есть много вариантов Lorem Ipsum, но большинство из них имеет не всегда приемлемые модификации, например, юмористические вставки или слова, которые даже отдалённо не напоминают латынь. Если вам нужен Lorem Ipsum для серьёзного проекта, вы наверняка не хотите какой-то шутки, скрытой в середине абзаца. Также все другие известные генераторы Lorem Ipsum используют один и тот же текст, который они просто повторяют, пока не достигнут нужный объём.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const headers = document.querySelectorAll('.accordion-header');
+    
+    headers.forEach(function(header) {
+      header.addEventListener('click', function() {
+        const content = this.nextElementSibling;
+        const isActive = content.classList.contains('active');
+        
+        document.querySelectorAll('.accordion-content').forEach(function(item) {
+          item.classList.remove('active');
+        });
+        
+        if (!isActive) {
+          content.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
